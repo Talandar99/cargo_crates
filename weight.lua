@@ -20,7 +20,7 @@ weight.calc = function(recompute)
 	-- https://lua-api.factorio.com/2.0.72/auxiliary/item-weight.html
 
 	local default_weight = data.raw["utility-constants"].default.default_item_weight
-	local rocket_lift_weight = data.raw["utility-constants"].default.rocket_lift_weight
+	local rocket_lift_weight = data.raw["utility-constants"].default.default_rocket_lift_weight	
 
 	local item_to_first_recipe = {}
 	for _, item in pairs(maps.items) do

@@ -35,20 +35,20 @@ local cargo_crates_packing_multiplier = settings.startup["cargo-crates-packing-m
 local function make_pack_recipe(crate_name, item_name, item)
 	return {
 		type = "recipe",
-		category = "cargo-crates",
+		categories = {"cargo-crates"},
 		subgroup = "cargo-crates-items",
 		name = crate_name,
 		allow_quality = false,
 		enabled = false,
-		result_is_always_fresh = false,
-		reset_freshness_on_craft = false,
+		always_fresh = false,
 		maximum_productivity = 0,
 		ingredients = {
 			{ type = "item", name = empty_crate_item_name, amount = 1 },
 			{ type = "item", name = item_name, amount = (item.stack_size or 1) * cargo_crates_packing_multiplier },
 		},
 		results = {
-			{ type = "item", name = crate_name, amount = 1 },
+			{ type = "item", name = crate_name, amount = 1,
+		reset_freshness_on_craft = false },
 		},
 	}
 end
@@ -58,12 +58,10 @@ local function make_unpack_recipe(crate_name, result_name, result_amount, icon_i
 
 	return {
 		type = "recipe",
-		category = "cargo-crates",
+		categories = {"cargo-crates"},
 		subgroup = "cargo-crates-recipe",
 		name = "unpack-" .. crate_name,
-
-		reset_freshness_on_craft = false,
-		result_is_always_fresh = false,
+		always_fresh = false,
 		hide_from_signal_gui = false,
 		auto_recycle = false,
 		enabled = false,
@@ -90,7 +88,8 @@ local function make_unpack_recipe(crate_name, result_name, result_amount, icon_i
 			{ type = "item", name = crate_name, amount = 1 },
 		},
 		results = {
-			{ type = "item", name = result_name, amount = result_amount * cargo_crates_packing_multiplier },
+			{ type = "item", name = result_name, amount = result_amount * cargo_crates_packing_multiplier,
+		reset_freshness_on_craft = false, },
 		},
 	}
 end

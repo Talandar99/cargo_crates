@@ -1,6 +1,6 @@
 {
     "name": "cargo_crates",
-    "version": "0.11.3",
+    "version": "0.12.0",
     "title": "Cargo Crates",
     "author": "Talandar",
     "dependencies": [
@@ -17,5 +17,5 @@
         "(?) exotic-space-industries-remembrance"
     ],
     "description": "Pack large quantities of goods into single-use Cargo Crates for easier bulk logistics.",
-    "factorio_version": "2.0"
+    "factorio_version": "2.1"
 }
