@@ -15,6 +15,16 @@ local function has_flag(flags, flag)
 	return false
 end
 
+local function get_icon(prototype)
+	if prototype.icon then
+		return prototype.icon, prototype.icon_size or 64
+	end
+	if prototype.icons and #prototype.icons == 1 then
+		local icon = prototype.icons[1]
+		return icon.icon, icon.icon_size or prototype.icon_size or 64
+	end
+end
+
 local spoiled_crate_by_key = {}
 local spoiled_crates = {}
 local spoiled_recipes = {}
@@ -54,7 +64,7 @@ local function make_pack_recipe(crate_name, item_name, item)
 end
 
 local function make_unpack_recipe(crate_name, result_name, result_amount, icon_item, localised_name_unpacking)
-	local icon_size = icon_item.icon_size or 64
+	local item_icon, icon_size = get_icon(icon_item)
 
 	return {
 		type = "recipe",
@@ -71,7 +81,7 @@ local function make_unpack_recipe(crate_name, result_name, result_amount, icon_i
 		icons = {
 			{ icon = crate_icon_path, icon_size = 64, shift = { 0, 0 } },
 			{
-				icon = icon_item.icon,
+				icon = item_icon,
 				icon_size = icon_size,
 				scale = 0.3 * (64 / icon_size),
 				shift = { 5, 5 },
@@ -115,7 +125,7 @@ local function generate_crates_from(prototypes)
 			if pack_spoilables then
 				if true then
 					if
-						item.icon
+						get_icon(item)
 						and item_name ~= empty_crate_item_name
 						and not string.find(item_name, "^cargo%-crate%")
 						and not item.hidden
@@ -172,6 +182,7 @@ local function generate_crates_from(prototypes)
 							}
 						end
 
+						local item_icon, item_icon_size = get_icon(item)
 						local crate = {
 							type = "item",
 							name = crate_name,
@@ -183,9 +194,9 @@ local function generate_crates_from(prototypes)
 							icons = {
 								{ icon = crate_icon_path, icon_size = 64 },
 								{
-									icon = item.icon,
-									icon_size = item.icon_size or 64,
-									scale = 0.2 * (64 / (item.icon_size or 64)),
+									icon = item_icon,
+									icon_size = item_icon_size,
+									scale = 0.2 * (64 / item_icon_size),
 									shift = { 0, -6 },
 								},
 							},
